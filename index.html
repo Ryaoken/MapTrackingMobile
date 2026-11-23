@@ -40,7 +40,7 @@
         <script src="data/Purple_1.js"></script>
         <script src="data/Red_2.js"></script>
         <script src="data/Yellow_3.js"></script>
-        <script src="data/BluePath_4.js"></script>
+        <script src="data/Blue_4.js"></script>
         <script src="data/Venue_web_5.js"></script>
         <script>
         var highlightLayer;
@@ -50,7 +50,7 @@
         }
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[50.78691864677347,-3.7790023174778615],[52.91810171195488,1.657197540135628]]);
+        }).fitBounds([[50.90975515207748,-3.517446573423271],[52.55292480044201,0.6622691217879135]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -161,10 +161,15 @@
             });
             var popupContent = '<table>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">fid</th>\
+                        <td>' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td colspan="2">' + (feature.properties['deviceId'] !== null ? autolinker.link(String(feature.properties['deviceId']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <th scope="row">deviceId</th>\
+                        <td>' + (feature.properties['deviceId'] !== null ? autolinker.link(String(feature.properties['deviceId']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['deviceName'] !== null ? autolinker.link(String(feature.properties['deviceName']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['segmentId'] !== null ? autolinker.link(String(feature.properties['segmentId']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -401,7 +406,7 @@
         });
         bounds_group.addLayer(layer_Yellow_3);
         map.addLayer(layer_Yellow_3);
-        function pop_BluePath_4(feature, layer) {
+        function pop_Blue_4(feature, layer) {
             layer.on({
                 mouseout: function(e) {
                     if (typeof layer.closePopup == 'function') {
@@ -501,9 +506,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_BluePath_4_0() {
+        function style_Blue_4_0() {
             return {
-                pane: 'pane_BluePath_4',
+                pane: 'pane_Blue_4',
                 opacity: 1,
                 color: 'rgba(0,246,255,0.7)',
                 dashArray: '',
@@ -514,20 +519,20 @@
                 interactive: false,
             }
         }
-        map.createPane('pane_BluePath_4');
-        map.getPane('pane_BluePath_4').style.zIndex = 404;
-        map.getPane('pane_BluePath_4').style['mix-blend-mode'] = 'normal';
-        var layer_BluePath_4 = new L.geoJson(json_BluePath_4, {
+        map.createPane('pane_Blue_4');
+        map.getPane('pane_Blue_4').style.zIndex = 404;
+        map.getPane('pane_Blue_4').style['mix-blend-mode'] = 'normal';
+        var layer_Blue_4 = new L.geoJson(json_Blue_4, {
             attribution: '',
             interactive: false,
-            dataVar: 'json_BluePath_4',
-            layerName: 'layer_BluePath_4',
-            pane: 'pane_BluePath_4',
-            onEachFeature: pop_BluePath_4,
-            style: style_BluePath_4_0,
+            dataVar: 'json_Blue_4',
+            layerName: 'layer_Blue_4',
+            pane: 'pane_Blue_4',
+            onEachFeature: pop_Blue_4,
+            style: style_Blue_4_0,
         });
-        bounds_group.addLayer(layer_BluePath_4);
-        map.addLayer(layer_BluePath_4);
+        bounds_group.addLayer(layer_Blue_4);
+        map.addLayer(layer_Blue_4);
         function pop_Venue_web_5(feature, layer) {
             layer.on({
                 mouseout: function(e) {
@@ -5976,6 +5981,214 @@
                 fill: true,
                 fillOpacity: 1,
                 fillColor: 'rgba(255,29,0,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'Shepperton Village Hall':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(244,255,0,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'Carterton Town Hall':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(244,255,0,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'The Hilt':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(244,255,0,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'St Faith\'s Church, Lee-on-the-Solent':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,234,255,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'Catholic Church of St Osmund, Barnes':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,29,0,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'Kingsway Community Centre':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,234,255,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'Caversham Hall':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,234,255,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'St Andrew\'s Church, Caversham':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(244,255,0,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'The Lyndon':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(244,255,0,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'St Lawrence Church, Watford':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,234,255,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'Worlebury Golf Club':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(180,0,255,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'St John Baptist Church, Newport':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,29,0,0.8)',
+                interactive: true,
+            }
+                    break;
+                case 'St Mary\'s Church, Newport':
+                    return {
+                pane: 'pane_Venue_web_5',
+                radius: 8.0,
+                opacity: 1,
+                color: 'rgba(35,35,35,0.8)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1,
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,234,255,0.8)',
                 interactive: true,
             }
                     break;
